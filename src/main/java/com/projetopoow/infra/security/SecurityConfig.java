@@ -1,5 +1,6 @@
 package com.projetopoow.infra.security;
 
+import com.projetopoow.exception.AcessoNegadoException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -26,6 +27,7 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final UserDetailsService userDetailsService;
+    private final AcessoNegadoException acessoNegadoHandler;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -39,6 +41,10 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
+                .exceptionHandling(exception -> exception
+                        .accessDeniedHandler(acessoNegadoHandler)
+                )
+
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/v3/api-docs/**",
@@ -49,11 +55,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/usuarios/registrar").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/eventos/publicos").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/eventos").hasAuthority("ORGANIZADOR")
-                        .requestMatchers(HttpMethod.PATCH, "/api/eventos/**").hasAuthority("ORGANIZADOR")
-                        .requestMatchers(HttpMethod.POST, "/api/eventos/**/cancelar").hasAuthority("ORGANIZADOR")
-                        .requestMatchers(HttpMethod.GET, "/api/eventos/**/participantes").hasAuthority("ORGANIZADOR")
-                        .requestMatchers("/api/eventos/**/inscrever").hasAuthority("PARTICIPANTE")
-                        .requestMatchers("/api/eventos/**/cancelar-inscricao").hasAuthority("PARTICIPANTE")
+                        .requestMatchers(HttpMethod.PATCH, "/api/eventos/*").hasAuthority("ORGANIZADOR")
+                        .requestMatchers(HttpMethod.POST, "/api/eventos/*/cancelar").hasAuthority("ORGANIZADOR")
+                        .requestMatchers(HttpMethod.GET, "/api/eventos/*/participantes").hasAuthority("ORGANIZADOR")
+                        .requestMatchers("/api/eventos/*/inscrever").hasAuthority("PARTICIPANTE")
+                        .requestMatchers("/api/eventos/*/cancelar-inscricao").hasAuthority("PARTICIPANTE")
                         .requestMatchers("/api/minhas-inscricoes").hasAuthority("PARTICIPANTE")
                         .requestMatchers("/api/usuarios/meu-perfil").authenticated()
                         .anyRequest().authenticated()

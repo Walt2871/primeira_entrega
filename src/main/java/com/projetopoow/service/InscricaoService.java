@@ -60,8 +60,6 @@ public class InscricaoService {
         }
         inscricaoRepository.delete(inscricao);
     }
-
-    
     @Transactional(readOnly = true)
     public List<EventoResponseDTO> listarMinhasInscricoes(Long idParticipante) {
         Usuario participante = usuarioService.buscarPorId(idParticipante);

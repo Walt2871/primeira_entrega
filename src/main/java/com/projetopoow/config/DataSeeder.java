@@ -40,7 +40,7 @@ public class DataSeeder {
 
             Usuario organizador = new Usuario();
             organizador.setNome("Ana Organizadora");
-            organizador.setEmail("ana.org@eventflow.com");
+            organizador.setEmail("ana.org@wiseevent.com");
 
             organizador.setSenha(passwordEncoder.encode("senha123"));
             organizador.setTipo(TipoUsuario.ORGANIZADOR);
@@ -90,11 +90,9 @@ public class DataSeeder {
 
             Inscricao inscricao1 = new Inscricao(participante1, eventoSpring);
 
-            Inscricao inscricao2 = new Inscricao(participante1, eventoAngular);
+            Inscricao inscricao2 = new Inscricao(participante2, eventoSpring);
 
-            Inscricao inscricao3 = new Inscricao(participante2, eventoSpring);
-
-            inscricaoRepository.saveAll(List.of(inscricao1, inscricao2, inscricao3));
+            inscricaoRepository.saveAll(List.of(inscricao1, inscricao2));
 
             logger.info("Inscrições criadas com sucesso!");
             logger.info(">>> Base de dados de desenvolvimento populada!");

@@ -10,14 +10,14 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @OpenAPIDefinition(
         info = @Info(
-                title = "API EventFlow",
+                title = "API WiseEvent",
                 version = "1.0",
-                description = "Documentação da API de Gerenciamento de Eventos (Projeto TCC)"
+                description = "Documentação da API de Gerenciamento de Eventos"
         )
 )
 @SecurityScheme(
         name = "bearerAuth",
-        description = "Token JWT (Use 'Bearer ' antes do token)",
+        description = "Token JWT",
         scheme = "bearer",
         type = SecuritySchemeType.HTTP,
         bearerFormat = "JWT",

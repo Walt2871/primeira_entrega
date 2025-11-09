@@ -28,7 +28,7 @@ public class EventoService {
             throw new RegraDeNegocioException("Apenas organizadores podem criar eventos.");
         }
         
-        if (request.dataInicio().isBefore(request.dataFim())) {
+        if (!request.dataInicio().isBefore(request.dataFim())) {
             throw new RegraDeNegocioException("Data de início deve ser anterior à data de fim.");
         }
         Evento evento = new Evento();
@@ -67,7 +67,6 @@ public class EventoService {
         eventoRepository.save(evento);
     }
 
-    
     @Transactional(readOnly = true)
     public List<ParticipanteDTO> listarParticipantes(Long idEvento, Long idOrganizador) {
         Evento evento = buscarEventoPorId(idEvento);
@@ -81,7 +80,6 @@ public class EventoService {
                 ))
                 .collect(Collectors.toList());
     }
-
     
     @Transactional(readOnly = true)
     public List<EventoResponseDTO> listarEventosPublicos() {
@@ -89,8 +87,6 @@ public class EventoService {
                 .map(eventoMapper::paraDTO)
                 .collect(Collectors.toList());
     }
-
-    
 
     public Evento buscarEventoPorId(Long idEvento) {
         return eventoRepository.findById(idEvento)
